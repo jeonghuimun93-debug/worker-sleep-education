@@ -8,6 +8,14 @@ let draft = "";
 let awaitingReply = false;
 let chatError = "";
 const chatLimit = 24;
+const commonQuestions = [
+  "평일에 못 잔 잠, 주말에 몰아서 자면 괜찮나요?",
+  "밤 12시에 자려면 커피는 몇 시까지 마시는 게 좋을까요?",
+  "점심시간에 낮잠은 얼마나 자는 게 좋을까요?",
+  "잠이 부족하면 왜 혈당 조절이 어려워지나요?",
+  "술을 마시면 금방 잠드는데, 숙면에도 도움이 되나요?",
+  "코골이와 수면무호흡은 어떻게 달라요?",
+];
 
 const escape = (value) => String(value).replace(/[&<>"']/g, (character) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
@@ -114,6 +122,10 @@ function chatView() {
       <p><strong>선택한 영상</strong> · ${escape(activeVideo.title)}</p>
       <button type="button" class="button alt" data-action="clear-video" ${awaitingReply ? "disabled" : ""}>선택 해제</button>
     </div>` : ""}
+    ${!conversation.length ? `<section class="chat-faq" aria-labelledby="chat-faq-title">
+      <h2 id="chat-faq-title">자주 묻는 질문</h2>
+      ${suggestions(commonQuestions)}
+    </section>` : ""}
     ${conversation.length ? `<div class="chat-history" aria-label="대화 내역" tabindex="-1">
       ${conversation.map(({ question, reply }) => `<article class="chat-message chat-visitor"><h2>나</h2><p>${escape(question)}</p></article>
         ${assistantReply(reply)}`).join("")}

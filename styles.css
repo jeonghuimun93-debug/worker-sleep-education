@@ -39,6 +39,10 @@ details summary{cursor:pointer;font-weight:750}
 .chat-suggestions button{max-width:100%;min-height:2.8rem;padding:.45rem .8rem;border-radius:.9rem;border:1px solid #ead3d9;background:#fff8f5;color:var(--wine-dark);text-align:left;overflow-wrap:anywhere}
 .chat-suggestions button:not(:disabled):hover{background:var(--rose)}
 .chat-suggestions button:disabled{opacity:.55}
+.chat-faq{margin-top:1.3rem}
+.chat-faq h2{font-size:1.1rem;color:var(--wine-dark)}
+.chat-faq .chat-suggestions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));margin-top:.65rem}
+.chat-faq button{word-break:keep-all}
 .chat-history{display:grid;gap:.8rem;margin-top:1.25rem}
 .chat-message{padding:1rem 1.15rem;border-radius:1.2rem;max-width:100%;overflow-wrap:anywhere}
 .chat-message h2{font-size:.85rem;line-height:1.4;color:var(--muted)}
